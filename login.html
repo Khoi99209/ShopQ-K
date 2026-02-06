@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập - Q&K Computer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="login-page">
+
+<div class="login-wrapper">
+    <div class="login-box effect-float">
+        <div class="login-logo">
+            👑 SHOP Q&K 👑
+        </div>
+
+        <p class="login-desc">
+            Đăng Nhập Vào <b>SHOP Q&K</b><br>
+            <span>Uy Tín - Bảo Mật - Chất Lượng</span>
+        </p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" id="email" placeholder="Tài Khoản Email" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="Mật Khẩu" required>
+                <span class="show-pass" onclick="togglePass()">👁 Hiện</span>
+            </div>
+
+            <button type="submit" class="btn-login">
+                <i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <a href="#" onclick="alert('Chức năng đăng ký đang phát triển')">Đăng Ký</a>
+            <a href="#" onclick="alert('Chức năng quên mật khẩu đang phát triển')">Quên Mật Khẩu</a>
+        </div>
+
+        <div class="back-home">
+            <a href="web.html">
+                ← Quay lại trang chủ
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePass() {
+    const pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+// Xử lý đăng nhập
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    // Tài khoản demo
+    const demoUsers = [
+        { email: 'admin@qk.com', password: '123456', name: 'Admin' },
+        { email: 'user@qk.com', password: '123456', name: 'Người dùng' },
+        { email: 'khach@qk.com', password: '123456', name: 'Khách hàng' }
+    ];
+    
+    const user = demoUsers.find(u => u.email === email && u.password === password);
+    
+    if (user) {
+        // Lưu thông tin đăng nhập
+        localStorage.setItem('user', JSON.stringify({
+            email: user.email,
+            name: user.name,
+            loggedIn: true,
+            timestamp: new Date().getTime()
+        }));
+        
+        alert(`Đăng nhập thành công! Chào mừng ${user.name}`);
+        window.location.href = 'web.html#home';
+    } else {
+        alert('Email hoặc mật khẩu không đúng!\n\nTài khoản demo:\n• Email: admin@qk.com\n• Mật khẩu: 123456');
+    }
+});
+
+// Kiểm tra nếu đã đăng nhập thì chuyển hướng
+window.onload = function() {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    if (user.loggedIn) {
+        window.location.href = 'web.html#home';
+    }
+}
+</script>
+</body>
+</html>
